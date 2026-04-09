@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lumière Estética | Beleza com Ciência e Arte</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --rose:#C9897A;--rose-light:#F5E6E0;--rose-dark:#8B4F42;
+    --gold:#B8975A;--gold-light:#F7F0E0;--gold-dark:#7A5F2A;
+    --dark:#1A1410;--dark-2:#2C2420;--dark-3:#3D3028;
+    --cream:#FAF6F0;--cream-2:#F0E8DF;--white:#FFFFFF;
+    --text:#1A1410;--text-2:#5A4A40;--text-3:#8A7A70;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 4%;display:flex;align-items:center;justify-content:space-between;background:rgba(250,246,240,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,137,122,0.15);transition:all .3s}
+  .nav-logo{display:flex;flex-direction:column;line-height:1}
+  .nav-logo span:first-child{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--rose-dark);letter-spacing:2px}
+  .nav-logo span:last-child{font-size:.6rem;letter-spacing:4px;color:var(--gold);text-transform:uppercase;font-weight:500}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{text-decoration:none;color:var(--text-2);font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;transition:color .3s}
+  .nav-links a:hover{color:var(--rose)}
+  .nav-cta{background:var(--rose);color:white;padding:.6rem 1.6rem;border:none;font-family:'Jost',sans-serif;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s;text-decoration:none}
+  .nav-cta:hover{background:var(--rose-dark)}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+  .hamburger span{display:block;width:24px;height:1.5px;background:var(--rose-dark)}
+
+  /* HERO */
+  .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+  .hero-left{background:var(--dark-2);display:flex;flex-direction:column;justify-content:center;padding:8rem 4% 4rem 6%;position:relative;z-index:2}
+  .hero-left::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url('https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=900&q=80') center/cover;opacity:.18}
+  .hero-tag{font-size:.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;font-weight:500;position:relative}
+  .hero-tag::before{content:'';display:inline-block;width:30px;height:1px;background:var(--gold);margin-right:12px;vertical-align:middle}
+  .hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,5vw,5.5rem);line-height:1.05;font-weight:300;color:var(--white);position:relative}
+  .hero-title em{font-style:italic;color:var(--rose);display:block}
+  .hero-sub{color:rgba(255,255,255,.55);font-size:.92rem;line-height:1.8;max-width:380px;margin:1.5rem 0 2.5rem;font-weight:300;position:relative}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;position:relative}
+  .btn-primary{display:inline-flex;align-items:center;gap:.6rem;background:var(--rose);color:white;padding:.9rem 2rem;text-decoration:none;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;transition:all .3s}
+  .btn-primary:hover{background:var(--rose-dark);transform:translateY(-2px)}
+  .btn-secondary{display:inline-flex;align-items:center;gap:.6rem;border:1px solid rgba(255,255,255,.3);color:white;padding:.9rem 2rem;text-decoration:none;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;font-weight:400;transition:all .3s}
+  .btn-secondary:hover{border-color:white}
+  .hero-right{position:relative;overflow:hidden}
+  .hero-right img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+  .hero-badge{position:absolute;bottom:2.5rem;right:2.5rem;background:var(--gold);color:white;width:110px;height:110px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:3}
+  .hero-badge span:first-child{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;line-height:1}
+  .hero-badge span:last-child{font-size:.55rem;letter-spacing:2px;text-transform:uppercase;opacity:.9}
+  .hero-stats{position:absolute;bottom:0;left:0;right:0;background:rgba(26,20,16,.85);backdrop-filter:blur(8px);display:grid;grid-template-columns:repeat(3,1fr);z-index:3}
+  .stat-item{padding:1.2rem;text-align:center;border-right:1px solid rgba(255,255,255,.08)}
+  .stat-item:last-child{border-right:none}
+  .stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);font-weight:600;display:block;line-height:1}
+  .stat-label{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);display:block;margin-top:.3rem}
+
+  /* ABOUT */
+  .about{padding:7rem 6%;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;background:var(--cream)}
+  .about-imgs{position:relative;height:520px}
+  .about-img-main{position:absolute;top:0;left:0;width:72%;height:420px;object-fit:cover}
+  .about-img-sec{position:absolute;bottom:0;right:0;width:55%;height:280px;object-fit:cover;border:6px solid var(--cream)}
+  .about-decor{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;border:1px solid var(--gold);opacity:.4}
+  .section-tag{font-size:.68rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:500;display:flex;align-items:center;gap:10px;margin-bottom:1rem}
+  .section-tag::before{content:'';display:inline-block;width:30px;height:1px;background:var(--gold)}
+  .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,3.5vw,3.2rem);line-height:1.15;font-weight:300;color:var(--dark);margin-bottom:1.5rem}
+  .section-title em{color:var(--rose);font-style:italic}
+  .about-text{color:var(--text-2);font-size:.9rem;line-height:1.9;font-weight:300;margin-bottom:1.5rem}
+  .about-features{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+  .feature-item{display:flex;align-items:flex-start;gap:.8rem}
+  .feature-icon{width:36px;height:36px;background:var(--rose-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem}
+  .feature-text strong{display:block;font-size:.82rem;font-weight:600;color:var(--dark);letter-spacing:.5px}
+  .feature-text span{font-size:.75rem;color:var(--text-3)}
+
+  /* SERVICES */
+  .services{padding:7rem 6%;background:var(--dark-2);position:relative;overflow:hidden}
+  .services::before{content:'LUMIÈRE';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Cormorant Garamond',serif;font-size:20vw;font-weight:700;color:rgba(255,255,255,.02);white-space:nowrap;pointer-events:none}
+  .services-header{text-align:center;margin-bottom:4rem}
+  .services-header .section-title{color:var(--white)}
+  .services-header .section-title em{color:var(--rose)}
+  .services-header p{color:rgba(255,255,255,.4);font-size:.88rem;max-width:500px;margin:.8rem auto 0;font-weight:300;line-height:1.8}
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:rgba(255,255,255,.04)}
+  .service-card{background:var(--dark-2);padding:2.5rem 2rem;position:relative;overflow:hidden;cursor:pointer;transition:background .3s;text-decoration:none;display:block}
+  .service-card:hover{background:rgba(201,137,122,.08)}
+  .service-card.featured{background:var(--rose);grid-column:1/-1}
+  .service-card.featured:hover{background:var(--rose-dark)}
+  .service-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:rgba(255,255,255,.08);line-height:1;margin-bottom:1rem}
+  .service-card.featured .service-num{color:rgba(255,255,255,.2)}
+  .service-icon{font-size:1.8rem;margin-bottom:1rem;display:block}
+  .service-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--white);margin-bottom:.5rem}
+  .service-desc{font-size:.78rem;color:rgba(255,255,255,.45);line-height:1.7;font-weight:300}
+  .service-card.featured .service-desc{color:rgba(255,255,255,.7)}
+  .service-arrow{position:absolute;bottom:1.5rem;right:1.5rem;width:32px;height:32px;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:rgba(255,255,255,.4);transition:all .3s}
+  .service-card:hover .service-arrow{border-color:var(--rose);color:var(--rose)}
+  .service-card.featured .service-arrow{border-color:rgba(255,255,255,.4);color:white}
+  .service-tag{display:inline-block;background:rgba(255,255,255,.15);color:white;font-size:.62rem;letter-spacing:2px;text-transform:uppercase;padding:.25rem .7rem;margin-bottom:1rem}
+  .service-featured-inner{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .service-featured-img{height:240px;object-fit:cover;width:100%;opacity:.85}
+
+  /* HIGHLIGHT */
+  .highlight{padding:7rem 6%;background:var(--cream-2);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+  .highlight-img-wrap{position:relative}
+  .highlight-img-wrap img{width:100%;height:480px;object-fit:cover}
+  .highlight-badge{position:absolute;top:2rem;left:-1rem;background:var(--gold);color:white;padding:1rem 1.4rem;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg)}
+  .price-box{background:var(--dark-2);padding:1.5rem 2rem;margin-top:2rem;display:flex;align-items:center;justify-content:space-between}
+  .price-from{color:rgba(255,255,255,.4);font-size:.75rem;letter-spacing:1px;text-transform:uppercase}
+  .price-val{font-family:'Cormorant Garamond',serif;font-size:2.5rem;color:var(--gold);font-weight:300}
+  .price-val sup{font-size:1rem;vertical-align:top;margin-top:.5rem;display:inline-block}
+  .price-cta{background:var(--rose);color:white;padding:.7rem 1.5rem;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Jost',sans-serif;font-weight:500;text-decoration:none;transition:background .3s}
+  .price-cta:hover{background:var(--rose-dark)}
+  .steps{margin-top:2rem;display:flex;flex-direction:column;gap:1rem}
+  .step{display:flex;gap:1rem;align-items:flex-start}
+  .step-n{width:28px;height:28px;background:var(--rose-light);color:var(--rose-dark);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:600;flex-shrink:0;font-family:'Cormorant Garamond',serif}
+  .step-content strong{display:block;font-size:.82rem;font-weight:600;color:var(--dark);margin-bottom:.2rem}
+  .step-content span{font-size:.75rem;color:var(--text-3);line-height:1.6}
+
+  /* GALLERY */
+  .gallery{padding:7rem 6%;background:var(--cream)}
+  .gallery-header{text-align:center;margin-bottom:3rem}
+  .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:280px 280px;gap:8px}
+  .gallery-grid .g1{grid-column:1/3;grid-row:1/2}
+  .gallery-grid .g2{grid-column:3;grid-row:1/3}
+  .gallery-grid .g3{grid-column:4;grid-row:1/2}
+  .gallery-grid .g4{grid-column:1;grid-row:2}
+  .gallery-grid .g5{grid-column:2;grid-row:2}
+  .gallery-grid .g6{grid-column:4;grid-row:2}
+  .gallery-item{overflow:hidden;position:relative}
+  .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s;display:block}
+  .gallery-item:hover img{transform:scale(1.05)}
+  .gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,20,16,.6),transparent);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:1rem}
+  .gallery-item:hover .gallery-overlay{opacity:1}
+  .gallery-label{color:white;font-size:.72rem;letter-spacing:2px;text-transform:uppercase}
+
+  /* TESTIMONIALS */
+  .testimonials{padding:7rem 6%;background:var(--rose-light)}
+  .testimonials-header{text-align:center;margin-bottom:4rem}
+  .testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .testimonial-card{background:white;padding:2rem;position:relative}
+  .testimonial-card::before{content:'"';font-family:'Cormorant Garamond',serif;font-size:5rem;color:var(--rose-light);position:absolute;top:-.5rem;left:1.5rem;line-height:1}
+  .stars{color:var(--gold);font-size:.9rem;margin-bottom:1rem;letter-spacing:2px}
+  .testimonial-text{font-size:.85rem;color:var(--text-2);line-height:1.8;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:300;margin-bottom:1.5rem}
+  .testimonial-author{display:flex;align-items:center;gap.8rem;gap:.8rem}
+  .author-avatar{width:40px;height:40px;border-radius:50%;background:var(--rose);display:flex;align-items:center;justify-content:center;color:white;font-size:.8rem;font-weight:600;flex-shrink:0}
+  .author-name{font-size:.82rem;font-weight:600;color:var(--dark)}
+  .author-info{font-size:.72rem;color:var(--text-3)}
+  .google-badge{display:inline-flex;align-items:center;gap.4rem;gap:.4rem;background:white;border:1px solid rgba(0,0,0,.08);padding:.3rem .7rem;font-size:.68rem;color:var(--text-2);border-radius:2px;margin-top:.5rem}
+
+  /* LOCATION */
+  .location{padding:7rem 6%;background:var(--dark);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+  .location .section-title{color:white}
+  .location .section-title em{color:var(--rose)}
+  .info-list{margin:2rem 0;display:flex;flex-direction:column;gap:1.2rem}
+  .info-item{display:flex;align-items:flex-start;gap:1rem;padding-bottom:1.2rem;border-bottom:1px solid rgba(255,255,255,.06)}
+  .info-item:last-child{border-bottom:none}
+  .info-icon{width:40px;height:40px;background:rgba(201,137,122,.1);border:1px solid rgba(201,137,122,.2);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+  .info-label{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--rose);font-weight:500;margin-bottom:.3rem}
+  .info-value{color:rgba(255,255,255,.7);font-size:.85rem;line-height:1.7}
+  .map-wrap{position:relative;height:480px;overflow:hidden}
+  .map-wrap iframe{width:100%;height:100%;border:none;filter:grayscale(.3) contrast(1.1)}
+  .map-btn{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:.6rem;background:var(--rose);color:white;padding:.8rem 1.8rem;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;text-decoration:none;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.3);transition:all .3s;z-index:2}
+  .map-btn:hover{background:var(--rose-dark);transform:translateX(-50%) translateY(-2px)}
+  .payment-methods{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.5rem}
+  .payment-chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.6);padding:.4rem .9rem;font-size:.72rem;letter-spacing:.5px}
+
+  /* CTA BAND */
+  .cta-band{padding:5rem 6%;background:var(--rose);display:grid;grid-template-columns:1fr auto;align-items:center;gap:3rem}
+  .cta-band h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.8rem);color:white;font-weight:300;line-height:1.3}
+  .cta-band h2 em{font-style:italic}
+  .cta-band-btns{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn-white{background:white;color:var(--rose-dark);padding:.9rem 2rem;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;text-decoration:none;display:inline-block;transition:all .3s;font-family:'Jost',sans-serif}
+  .btn-white:hover{background:var(--cream);transform:translateY(-2px)}
+  .btn-outline-white{border:1px solid rgba(255,255,255,.5);color:white;padding:.9rem 2rem;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;font-weight:400;text-decoration:none;display:inline-block;transition:all .3s}
+  .btn-outline-white:hover{border-color:white}
+
+  /* FOOTER */
+  footer{background:var(--dark-2);padding:4rem 6% 2rem}
+  .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.06)}
+  .footer-brand span:first-child{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:white;font-weight:600;letter-spacing:2px;display:block}
+  .footer-brand span:last-child{font-size:.6rem;letter-spacing:4px;color:var(--gold);text-transform:uppercase;font-weight:500}
+  .footer-text{color:rgba(255,255,255,.35);font-size:.78rem;line-height:1.8;margin-top:1rem;font-weight:300}
+  .footer-social{display:flex;gap:.6rem;margin-top:1.5rem}
+  .social-btn{width:36px;height:36px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);font-size:.85rem;text-decoration:none;transition:all .3s}
+  .social-btn:hover{border-color:var(--rose);color:var(--rose)}
+  .footer-heading{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:1.2rem}
+  .footer-links{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+  .footer-links a{color:rgba(255,255,255,.35);font-size:.8rem;text-decoration:none;transition:color .3s}
+  .footer-links a:hover{color:var(--rose)}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:2rem}
+  .footer-copy{color:rgba(255,255,255,.2);font-size:.72rem}
+  .wpp-float{position:fixed;bottom:2rem;right:2rem;z-index:999;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);text-decoration:none;transition:all .3s;animation:wpp-pulse 2s infinite}
+  .wpp-float svg{width:28px;height:28px;fill:white}
+  @keyframes wpp-pulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4)}50%{box-shadow:0 4px 30px rgba(37,211,102,.7),0 0 0 8px rgba(37,211,102,.1)}}
+  .wpp-float:hover{transform:scale(1.1);background:#1EB956}
+
+  /* MOBILE */
+  @media(max-width:900px){
+    nav{padding:1rem 4%}
+    .nav-links,.nav-cta{display:none}
+    .hamburger{display:flex}
+    .hero{grid-template-columns:1fr;min-height:auto}
+    .hero-left{padding:7rem 6% 3rem}
+    .hero-right{height:300px}
+    .hero-stats{display:none}
+    .about,.highlight,.location{grid-template-columns:1fr;gap:3rem;padding:4rem 6%}
+    .about-imgs{height:300px}
+    .services{padding:4rem 6%}
+    .services-grid{grid-template-columns:1fr}
+    .service-card.featured{grid-column:auto}
+    .service-featured-inner{grid-template-columns:1fr}
+    .service-featured-img{display:none}
+    .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+    .gallery-grid .g1,.gallery-grid .g2,.gallery-grid .g3,.gallery-grid .g4,.gallery-grid .g5,.gallery-grid .g6{grid-column:auto;grid-row:auto;height:200px}
+    .testimonials-grid{grid-template-columns:1fr}
+    .cta-band{grid-template-columns:1fr;gap:2rem;padding:4rem 6%}
+    .footer-top{grid-template-columns:1fr 1fr;gap:2rem}
+    footer{padding:3rem 6% 2rem}
+    .map-wrap{height:350px}
+  }
+  @media(max-width:480px){
+    .gallery-grid{grid-template-columns:1fr}
+    .footer-top{grid-template-columns:1fr}
+    .about-features{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span>Lumière</span>
+    <span>Clínica de Estética</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#localizacao">Contato</a></li>
+  </ul>
+  <a href="https://wa.me/5511999887766?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." class="nav-cta" target="_blank">Agendar Consulta</a>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">Clínica Premium de Estética</p>
+    <h1 class="hero-title">
+      Beleza que<br>
+      <em>transforma</em><br>
+      vidas
+    </h1>
+    <p class="hero-sub">Tecnologia de ponta, profissionais especializados e protocolos exclusivos para realçar sua beleza natural com segurança e elegância.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/5511999887766?text=Olá!%20Quero%20agendar%20uma%20avaliação%20gratuita." class="btn-primary" target="_blank">
+        ✦ Agendar Avaliação Gratuita
+      </a>
+      <a href="#servicos" class="btn-secondary">Ver Serviços</a>
+    </div>
+  </div>
+  <div class="hero-right" style="position:relative">
+    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=85" alt="Clínica Lumière"/>
+    <div class="hero-badge">
+      <span>10+</span>
+      <span>Anos de Excelência</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">5.800+</span>
+        <span class="stat-label">Clientes Atendidas</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">98%</span>
+        <span class="stat-label">Satisfação</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">4.9★</span>
+        <span class="stat-label">Google Reviews</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="sobre">
+  <div class="about-imgs" data-aos="fade-right">
+    <img class="about-img-main" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=80" alt="Equipe Lumière"/>
+    <img class="about-img-sec" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=400&q=80" alt="Ambiente da clínica"/>
+    <div class="about-decor"></div>
+  </div>
+  <div>
+    <p class="section-tag">Nossa História</p>
+    <h2 class="section-title">Ciência e arte<br>a serviço da sua <em>beleza</em></h2>
+    <p class="about-text">A <strong>Lumière Estética</strong> foi fundada em 2014 em São Paulo com uma missão: oferecer tratamentos estéticos de nível internacional com acolhimento humano e resultados reais. Nossa equipe é formada por biomédicas, esteticistas e especialistas com formação contínua nas mais modernas técnicas do mercado.</p>
+    <p class="about-text">Combinamos equipamentos de última geração com protocolos personalizados, garantindo que cada cliente receba um tratamento único, pensado especialmente para o seu tipo de pele e objetivos.</p>
+    <div class="about-features">
+      <div class="feature-item">
+        <div class="feature-icon">🏅</div>
+        <div class="feature-text">
+          <strong>Profissionais Certificadas</strong>
+          <span>Formação e atualização constante</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔬</div>
+        <div class="feature-text">
+          <strong>Equipamentos Premium</strong>
+          <span>Tecnologia de última geração</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💎</div>
+        <div class="feature-text">
+          <strong>Protocolos Exclusivos</strong>
+          <span>Tratamentos personalizados</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🌿</div>
+        <div class="feature-text">
+          <strong>Produtos Veganos</strong>
+          <span>Cosméticos cruelty-free</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="servicos">
+  <div class="services-header">
+    <p class="section-tag" style="justify-content:center;color:var(--gold)">O Que Oferecemos</p>
+    <h2 class="section-title" style="color:white">Nossos <em>Tratamentos</em></h2>
+    <p>Soluções completas para cuidado da pele, corpo e bem-estar, com resultados visíveis desde a primeira sessão.</p>
+  </div>
+  <div class="services-grid">
+    <!-- DESTAQUE -->
+    <a href="https://wa.me/5511999887766?text=Quero%20saber%20mais%20sobre%20Harmonização%20Facial" class="service-card featured" target="_blank">
+      <div class="service-featured-inner">
+        <div>
+          <span class="service-tag">⭐ Tratamento em Destaque</span>
+          <div class="service-num">01</div>
+          <div class="service-name" style="font-size:2rem">Harmonização<br>Facial</div>
+          <p class="service-desc" style="font-size:.88rem;max-width:400px;margin-top:.8rem">Procedimento premium com aplicação de bioestimuladores, preenchimentos e toxina botulínica para realçar seus traços com naturalidade e equilíbrio estético perfeito. Resultados que duram até 18 meses.</p>
+          <div style="margin-top:1.5rem;display:flex;gap:.8rem;flex-wrap:wrap">
+            <span style="background:rgba(255,255,255,.15);color:white;padding:.3rem .8rem;font-size:.68rem;letter-spacing:1px">Ácido Hialurônico</span>
+            <span style="background:rgba(255,255,255,.15);color:white;padding:.3rem .8rem;font-size:.68rem;letter-spacing:1px">Botox</span>
+            <span style="background:rgba(255,255,255,.15);color:white;padding:.3rem .8rem;font-size:.68rem;letter-spacing:1px">Bioestimulador</span>
+          </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=500&q=80" alt="Harmonização Facial" class="service-featured-img"/>
+      </div>
+      <div class="service-arrow">→</div>
+    </a>
+    <!-- outros serviços -->
+    <a href="https://wa.me/5511999887766?text=Quero%20saber%20mais%20sobre%20Limpeza%20de%20Pele" class="service-card" target="_blank">
+      <div class="service-num">02</div>
+      <span class="service-icon">✨</span>
+      <div class="service-name">Limpeza de Pele Profunda</div>
+      <p class="service-desc">Extração, esfoliação e hidratação com ácidos e ativos profissionais para pele limpa e radiante.</p>
+      <div class="service-arrow">→</div>
+    </a>
+    <a href="https://wa.me/5511999887766?text=Quero%20saber%20mais%20sobre%20Radiofrequência" class="service-card" target="_blank">
+      <div class="service-num">03</div>
+      <span class="service-icon">⚡</span>
+      <div class="service-name">Radiofrequência Facial</div>
+      <p class="service-desc">Tratamento de lifting não invasivo para firmeza e rejuvenescimento da pele sem cirurgia.</p>
+      <div class="service-arrow">→</div>
+    </a>
+    <a href="https://wa.me/5511999887766?text=Quero%20saber%20mais%20sobre%20Depilação%20a%20Laser" class="service-card" target="_blank">
+      <div class="service-num">04</div>
+      <span class="service-icon">💫</span>
+      <div class="service-name">Depilação a Laser</div>
+      <p class="service-desc">Laser de diodo de última geração para todos os fototipos de pele, com máximo conforto e eficácia duradoura.</p>
+      <div class="service-arrow">→</div>
+    </a>
+    <a href="https://wa.me/5511999887766?text=Quero%20saber%20mais%20sobre%20Microagulhamento" class="service-card" target="_blank">
+      <div class="service-num">05</div>
+      <span class="service-icon">🌟</span>
+      <div class="service-name">Microagulhamento</div>
+      <p class="service-desc">Estimulação do colágeno com agulhas ultrafinas para rejuvenescimento, manchas e cicatrizes de acne.</p>
+      <div class="service-arrow">→</div>
+    </a>
+    <a href="https://wa.me/5511999887766?text=Quero%20saber%20mais%20sobre%20Criolipólise" class="service-card" target="_blank">
+      <div class="service-num">06</div>
+      <span class="service-icon">❄️</span>
+      <div class="service-name">Criolipólise</div>
+      <p class="service-desc">Eliminação de gordura localizada por resfriamento controlado, sem cirurgia e sem recuperação.</p>
+      <div class="service-arrow">→</div>
+    </a>
+  </div>
+</section>
+
+<!-- HIGHLIGHT PROC -->
+<section class="highlight">
+  <div class="highlight-img-wrap">
+    <img src="https://images.unsplash.com/photo-1596178065887-1198b6148b2b?w=600&q=80" alt="Harmonização Facial"/>
+    <div class="highlight-badge">Destaque</div>
+    <div class="price-box">
+      <div>
+        <div class="price-from" style="color:rgba(255,255,255,.4)">A partir de</div>
+        <div class="price-val" style="color:var(--gold)"><sup>R$</sup>890</div>
+      </div>
+      <a href="https://wa.me/5511999887766?text=Quero%20agendar%20minha%20Harmonização%20Facial!" class="price-cta" target="_blank">Agendar Agora</a>
+    </div>
+  </div>
+  <div>
+    <p class="section-tag">Procedimento em Destaque</p>
+    <h2 class="section-title">Harmonização<br><em>Facial Premium</em></h2>
+    <p class="about-text">O tratamento mais procurado da clínica. A harmonização facial da Lumière é realizada por especialistas certificados, utilizando produtos importados de altíssima qualidade para resultados naturais e duradouros.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">1</div>
+        <div class="step-content">
+          <strong>Avaliação Personalizada</strong>
+          <span>Consulta completa para mapear sua estrutura facial e definir o melhor protocolo.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <div class="step-content">
+          <strong>Aplicação com Técnica Premium</strong>
+          <span>Procedimento realizado com anestesia tópica para máximo conforto.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">3</div>
+        <div class="step-content">
+          <strong>Acompanhamento Pós-Procedimento</strong>
+          <span>Retorno em 15 dias para avaliação e ajustes sem custo adicional.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="galeria">
+  <div class="gallery-header">
+    <p class="section-tag" style="justify-content:center">Nosso Espaço</p>
+    <h2 class="section-title" style="text-align:center">Ambiente <em>pensado para você</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item g1">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Fachada"/>
+      <div class="gallery-overlay"><span class="gallery-label">Fachada</span></div>
+    </div>
+    <div class="gallery-item g2">
+      <img src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?w=500&q=80" alt="Cabine de Tratamento"/>
+      <div class="gallery-overlay"><span class="gallery-label">Cabine</span></div>
+    </div>
+    <div class="gallery-item g3">
+      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=80" alt="Recepção"/>
+      <div class="gallery-overlay"><span class="gallery-label">Recepção</span></div>
+    </div>
+    <div class="gallery-item g4">
+      <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=400&q=80" alt="Equipe"/>
+      <div class="gallery-overlay"><span class="gallery-label">Equipe</span></div>
+    </div>
+    <div class="gallery-item g5">
+      <img src="https://images.unsplash.com/photo-1599637413611-9a6d09e5f88e?w=400&q=80" alt="Tratamento"/>
+      <div class="gallery-overlay"><span class="gallery-label">Tratamento</span></div>
+    </div>
+    <div class="gallery-item g6">
+      <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80" alt="Produtos"/>
+      <div class="gallery-overlay"><span class="gallery-label">Produtos</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="depoimentos">
+  <div class="testimonials-header">
+    <p class="section-tag" style="justify-content:center">Depoimentos</p>
+    <h2 class="section-title" style="text-align:center">O que nossas <em>clientes dizem</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Fiz harmonização facial e o resultado foi incrível. Natural, elegante e exatamente o que eu queria. A Dra. Ana é uma artista! Me sinto muito mais confiante.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">MC</div>
+        <div>
+          <div class="author-name">Mariana Costa</div>
+          <div class="author-info">Cliente há 3 anos · Jardins, SP</div>
+          <div class="google-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Avaliação no Google
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Já fiz limpeza de pele e microagulhamento aqui. O atendimento é impecável do início ao fim — da recepção ao procedimento. Minha pele nunca esteve tão bonita.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:var(--gold)">JP</div>
+        <div>
+          <div class="author-name">Juliana Pereira</div>
+          <div class="author-info">Cliente há 2 anos · Moema, SP</div>
+          <div class="google-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Avaliação no Google
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Melhor investimento que já fiz em mim mesma. A criolipólise deu resultado acima do esperado, perdi medidas em áreas que nunca consegui com academia. Super indico!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#7A5F2A">FS</div>
+        <div>
+          <div class="author-name">Fernanda Santos</div>
+          <div class="author-info">Nova cliente · Itaim Bibi, SP</div>
+          <div class="google-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Avaliação no Google
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2.5rem">
+    <a href="https://g.page/r/lumiere-estetica" target="_blank" style="display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--rose);color:var(--rose-dark);padding:.8rem 2rem;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;text-decoration:none;transition:all .3s">
+      Ver Todas as Avaliações no Google →
+    </a>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="localizacao">
+  <div>
+    <p class="section-tag" style="color:var(--gold)">Onde Estamos</p>
+    <h2 class="section-title">Venha nos <em>visitar</em></h2>
+    <div class="info-list">
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">Endereço</div>
+          <div class="info-value">Av. Paulista, 1842 — Conjunto 81<br>Bela Vista, São Paulo — SP, 01310-945</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div>
+          <div class="info-label">Horário de Atendimento</div>
+          <div class="info-value">Segunda a Sexta: 9h às 20h<br>Sábado: 9h às 17h<br>Domingo: Fechado</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📱</div>
+        <div>
+          <div class="info-label">WhatsApp</div>
+          <div class="info-value">(11) 99988-7766</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🌐</div>
+        <div>
+          <div class="info-label">Redes Sociais</div>
+          <div class="info-value">
+            <a href="https://instagram.com/lumiere.estetica" target="_blank" style="color:var(--rose);text-decoration:none">@lumiere.estetica</a> · Instagram<br>
+            <a href="https://g.page/lumiere-estetica" target="_blank" style="color:var(--rose);text-decoration:none">Google Meu Negócio</a>
+          </div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🗺️</div>
+        <div>
+          <div class="info-label">Regiões Atendidas</div>
+          <div class="info-value">Bela Vista · Jardins · Itaim Bibi<br>Moema · Vila Olímpia · Brooklin</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="info-label" style="color:var(--gold);font-size:.65rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:.8rem">Formas de Pagamento</div>
+      <div class="payment-methods">
+        <span class="payment-chip">Visa / Mastercard</span>
+        <span class="payment-chip">Amex</span>
+        <span class="payment-chip">Pix</span>
+        <span class="payment-chip">Dinheiro</span>
+        <span class="payment-chip">Parcelamento 12x</span>
+      </div>
+    </div>
+  </div>
+  <div class="map-wrap">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.0976948987826!2d-46.65390558502224!3d-23.56195098466869!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sAv.%20Paulista%2C%201842%20-%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1612345678901"
+      allowfullscreen
+      loading="lazy"
+      title="Localização Lumière Estética"
+    ></iframe>
+    <a
+      href="https://www.google.com/maps/dir/?api=1&destination=Av.+Paulista,+1842+Bela+Vista+São+Paulo+SP&travelmode=driving"
+      class="map-btn"
+      target="_blank"
+    >
+      📍 Traçar Rota até a Clínica
+    </a>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div>
+    <h2>Pronta para <em>transformar</em><br>sua beleza?</h2>
+    <p style="color:rgba(255,255,255,.7);font-size:.85rem;margin-top:.8rem;font-weight:300">Agende sua avaliação gratuita e descubra o tratamento ideal para você.</p>
+  </div>
+  <div class="cta-band-btns">
+    <a href="https://wa.me/5511999887766?text=Olá!%20Quero%20agendar%20minha%20avaliação%20gratuita%20na%20Lumière%20Estética!" class="btn-white" target="_blank">
+      💬 WhatsApp
+    </a>
+    <a href="https://instagram.com/lumiere.estetica" class="btn-outline-white" target="_blank">
+      📸 Instagram
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">
+        <span>Lumière</span>
+        <span>Clínica de Estética</span>
+      </div>
+      <p class="footer-text">Beleza com ciência, arte e cuidado. Transformando vidas desde 2014 em São Paulo.</p>
+      <div class="footer-social">
+        <a href="https://instagram.com/lumiere.estetica" class="social-btn" target="_blank" aria-label="Instagram">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://wa.me/5511999887766" class="social-btn" target="_blank" aria-label="WhatsApp">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="https://g.page/lumiere-estetica" class="social-btn" target="_blank" aria-label="Google">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12.545 10.239v3.821h5.445c-.712 2.315-2.647 3.972-5.445 3.972a6.033 6.033 0 110-12.064c1.498 0 2.866.549 3.921 1.453l2.814-2.814A9.969 9.969 0 0012.545 2C7.021 2 2.543 6.477 2.543 12s4.478 10 10.002 10c8.396 0 10.249-7.85 9.426-11.748l-9.426-.013z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-heading">Serviços</p>
+      <ul class="footer-links">
+        <li><a href="#servicos">Harmonização Facial</a></li>
+        <li><a href="#servicos">Limpeza de Pele</a></li>
+        <li><a href="#servicos">Radiofrequência</a></li>
+        <li><a href="#servicos">Depilação a Laser</a></li>
+        <li><a href="#servicos">Microagulhamento</a></li>
+        <li><a href="#servicos">Criolipólise</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">Clínica</p>
+      <ul class="footer-links">
+        <li><a href="#sobre">Sobre Nós</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#localizacao">Localização</a></li>
+        <li><a href="https://wa.me/5511999887766">Agendar</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">Contato</p>
+      <ul class="footer-links">
+        <li><a href="https://wa.me/5511999887766">(11) 99988-7766</a></li>
+        <li><a href="mailto:contato@lumiere.com.br">contato@lumiere.com.br</a></li>
+        <li><a href="#localizacao">Av. Paulista, 1842</a></li>
+        <li><a href="#localizacao">Bela Vista, São Paulo — SP</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2024 Lumière Estética. Todos os direitos reservados.</p>
+    <p class="footer-copy">CNPJ 00.000.000/0001-00 · CRB 12345</p>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/5511999887766?text=Olá!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20os%20tratamentos." class="wpp-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+function toggleMenu(){
+  const links=document.querySelector('.nav-links');
+  const cta=document.querySelector('nav .nav-cta');
+  if(links.style.display==='flex'){
+    links.style.display='none';
+    if(cta)cta.style.display='none';
+  }else{
+    links.style.cssText='display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(250,246,240,.98);padding:1.5rem 6%;gap:1rem;backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,137,122,.15)';
+    if(cta){cta.style.display='block';cta.style.marginTop='.5rem'}
+  }
+}
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  const nav=document.querySelector('nav');
+  nav.style.boxShadow=window.scrollY>50?'0 2px 30px rgba(0,0,0,.08)':'none';
+});
+</script>
+</body>
+</html>
